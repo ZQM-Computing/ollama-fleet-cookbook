@@ -1,4 +1,4 @@
-# ollama-fleet-cookbook — Ollama Fleet Cookbook for Local LLM Operations
+# Ollama Fleet Cookbook — operate local LLM nodes, model manifests, and file-simple RAG
 
 <!-- ZQM-START -->
 <!-- markdownlint-disable MD033 -->
@@ -14,7 +14,11 @@
 
 A cookbook for **self-hosted local language models with Ollama**, from a single machine to a small multi-node fleet. It covers fleet health checks, manifest-driven model management, request distribution, VRAM budgeting, operational runbooks, and a minimal retrieval-augmented generation (RAG) reference in dependency-light Python. These are reusable patterns, not the live fleet's configuration; verify model licenses, hardware capacity, network exposure, and authentication before deployment.
 
-## Repository role and status
+## Purpose and scope
+
+Reusable patterns for operating self-hosted Ollama nodes, synchronizing model manifests, and running a minimal local RAG reference. This is a pattern library, not the live fleet's configuration.
+
+## Status
 
 **Status:** Active, public.
 
@@ -46,7 +50,7 @@ A complete RAG pipeline in one file — paragraph-aware chunking, embeddings via
 | [RAG architecture](docs/rag-architecture.md) | When the file-simple design is right, the graduation ladder (sqlite-vec → pgvector → vector DB), chunking and grounding discipline |
 | [Operations](docs/operations.md) | The daily three checks, common-failure first moves, upgrade soaking, observability without a platform team |
 
-## Quick start
+## Quickstart
 
 ```bash
 # Health of the default local node (or pass hosts / set OLLAMA_FLEET_HOSTS)
@@ -61,6 +65,22 @@ python python/rag_minimal.py ask "How do I replace an OSD?" --index fleet_docs.n
 python python/rag_minimal.py --self-test
 ```
 
+
+## Validation
+
+The validate.yml workflow uses Python 3.12, installs NumPy, checks Bash syntax, compiles python/rag_minimal.py, and runs the offline RAG --self-test without an Ollama server. It does not connect to fleet hosts, exercise the model-sync API, validate GPU/VRAM capacity, test proxy/load-balancing behavior, or establish production inference performance. The self-test validates chunking, ranking, and index I/O on its controlled fixture only.
+
+## Performance and operational limits
+
+The RAG reference is intentionally a small single-file implementation with a local .npz index; it is not a vector database or multi-user service. The health script checks host APIs and installed/loaded model state, but it does not benchmark inference throughput or guarantee model availability. Model synchronization can download multi-gigabyte models per host; do not run it on a tight schedule or without checking available disk, bandwidth, and model license/size first. Capacity and cold-start behavior require measurement on the target hardware.
+
+## Security
+
+The README's network boundary is mandatory: Ollama exposes an unauthenticated API, so these patterns assume LAN/VPN placement and trusted network controls. Do not expose Ollama endpoints directly to the public internet. Use firewall allowlists or an authenticated proxy, restrict host access, and avoid putting secrets or private hostnames in manifests. model_sync.sh mutates remote hosts by pulling models over HTTP and may initiate multi-gigabyte downloads; review the manifest and host list before running it. Verify model licenses and data-handling terms before use. Keep RAG source documents, generated indexes, and prompts private where they contain sensitive information.
+
+## Maintenance
+
+Maintained independently by ZQM Computing. CI uses Python 3.12 and NumPy for the offline RAG self-test, and Bash syntax checks for scripts. The RAG reference has no Ollama-server requirement in self-test mode. Recheck Ollama API behavior, host bindings, model tags/digests, hardware capacity, and model licenses before updating manifests or sync behavior. Keep fleet health observations separate from current live-host verification.
 ## Usage
 
 Start with the [Quick start](#quick-start) to bring up a node, then apply
