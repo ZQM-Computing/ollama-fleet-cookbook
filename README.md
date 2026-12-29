@@ -117,7 +117,7 @@ Fleet scars welcome: failure modes, version-specific behaviors, topology lessons
 
 Maintained by [ZQM Computing](https://github.com/ZQM-Computing). Patterns generalized from operating a self-hosted Ollama fleet and local-AI tooling in production by Alex Zelenski, GISP.
 
-## Related repositories
+## Relationships
 
 - [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook) — PostGIS SQL examples: spatial indexing, joins & KNN, SRID management, vector tiles, data quality, partitioning
 - [duckdb-spatial-cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) — DuckDB Spatial patterns for analytical geospatial SQL: GeoParquet, spatial joins, KNN, H3 aggregation — no server required
