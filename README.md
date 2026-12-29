@@ -20,7 +20,7 @@ A cookbook for **self-hosted local language models with Ollama**, from a single 
 
 **What this repository is:** Ollama fleet operations patterns — manifest-driven model management, fleet health checks, load-spreading topologies, VRAM budgeting, operations runbooks, and a minimal RAG reference implementation, generalized from production self-hosted operations. This is a pattern library, not the live fleet's configuration.
 
-**What it contributes:** Part of the ZQM Computing public pattern portfolio — production-grade pattern and reference repositories that document engineering practice across the stack. This repository is the reusable pattern library for its layer: working code and runbooks that practitioners can lift into their own pipelines, and portfolio evidence of the engineering practice behind ZQM Computing. The umbrella index for the series is [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks).
+**What it contributes:** Part of the ZQM Computing public pattern portfolio — reusable pattern and reference repositories that document engineering practice across the stack. This repository is the reusable pattern library for its layer: working code and runbooks that practitioners can lift into their own pipelines, and portfolio evidence of the engineering practice behind ZQM Computing. The umbrella index for the series is [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks).
 
 **Standing:** This repository is maintained independently. Automated checks cover only the paths and environments configured in its workflows; they do not establish production readiness or operational certification. This repository is standalone — no other repository or deployment depends on it.
 
@@ -31,7 +31,7 @@ A cookbook for **self-hosted local language models with Ollama**, from a single 
 | Script | What it does |
 | --- | --- |
 | `fleet_health.sh` | Per-host API check (`/api/tags`, `/api/ps`): installed vs. loaded models; exits nonzero if any host is down |
-| `model_sync.sh` | Converges every host to a model manifest (pinned names in [`examples/models.txt`](examples/models.txt)) via the Ollama pull API |
+| `model_sync.sh` | Mutating operation: pulls missing manifest-listed models to each host through the Ollama API; downloads can be multi-GB per host |
 
 **Reference implementation** ([`python/rag_minimal.py`](python/rag_minimal.py))
 
@@ -73,7 +73,7 @@ Developers and homelab/infrastructure folks who have Ollama running on one machi
 
 ## Design principles
 
-1. **Uniformity beats cleverness.** Fleets fail by drift — models, versions, configs. Manifests and health checks exist to make drift visible and convergence boring.
+1. **Uniformity beats cleverness.** Fleets fail by drift — models, versions, configs. Manifests and health checks exist to make drift visible and convergence boring. Run `model_sync.sh` deliberately: it changes remote host state and may initiate large downloads.
 2. **The network is the security model.** Ollama serves an unauthenticated API; these patterns assume LAN/VPN placement and say so wherever it matters.
 3. **Start file-simple.** The RAG reference is one file and one index file on purpose; the docs name the measured pressures that justify each step up in infrastructure.
 4. **Verify with the real thing.** The health script checks hosts directly (never through the proxy that might mask them), and the RAG pipeline ships a self-test that exercises chunking, ranking, and index I/O.
