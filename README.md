@@ -64,7 +64,7 @@ Start with the [Quick start](#quickstart) to bring up a node, then apply
 the configurations and patterns here to grow and operate the fleet —
 adapt the hostnames, models, and service settings to your own hardware.
 
-### Installation
+### Install the Python dependencies
 
 ```bash
 pip install -r requirements.txt
