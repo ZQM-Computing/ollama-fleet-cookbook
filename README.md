@@ -32,6 +32,10 @@ Reusable patterns for operating self-hosted Ollama nodes, synchronizing model ma
 
 Developers and homelab/infrastructure folks who have Ollama running on one machine and are hitting the next set of questions — a second GPU box, teammates as users, models drifting between hosts, a RAG prototype that needs to become a habit. Also teams evaluating local inference for privacy or cost reasons who want the operational shape before committing hardware.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 - Python 3.11 or newer for the local RAG reference and NumPy for indexing/querying.
